@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking LAO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar__brand" onclick="goHome()">JTL <span>BOOKING</span></div>
+    <nav class="navbar__links">
+      <a href="#">menu</a>
+      <a href="#" class="active">home</a>
+      <a href="#">booking</a>
+    </nav>
+    <div class="navbar__right">
+      <div class="navbar__search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search bookings..."/>
+      </div>
+      <button class="icon-btn"><i class="fa-solid fa-bell"></i></button>
+      <button class="icon-btn avatar"><i class="fa-solid fa-circle-user"></i></button>
+    </div>
+  </header>
+
+  <!-- ========== HOME PAGE ========== -->
+  <div id="page-home" class="page active">
+    <main class="container">
+      <div class="sidebar">
+        <div class="category-title">Category</div>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-list"></i><span>All</span></a></li>
+          <li><a href="#"><i class="fa-solid fa-futbol"></i><span>Sports</span></a></li>
+          <li><a href="#"><i class="fa-solid fa-hotel"></i><span>Hotel</span></a></li>
+          <li><a href="#"><i class="fa-solid fa-utensils"></i><span>Restaurant</span></a></li>
+        </ul>
+      </div>
+
+      <section class="content">
+        <div class="hero">
+          <h1>ເຮົາຈອງທີ່ພັກໃຫ້ໄດ້ <br>ແຕ່ຈອງທີ່ຮັກໃຫ້ອາດຈະຍັງ</h1>
+          <div class="search-bar">
+            <input type="text" placeholder="ໄປໃສດີ ... ?">
+            <div class="date-input-container">
+              <input type="date" id="check-in">
+              <span>-</span>
+              <input type="date" id="check-out">
+            </div>
+            <div class="people-input">
+              <i class="fa-solid fa-user"></i>
+              <input type="number" value="1" min="1" max="10">
+              <span>ຄົນ</span>
+            </div>
+            <button class="search-btn">ຈອງເລີຍ</button>
+          </div>
+        </div>
+
+        <div class="promo-banner">
+          <div>
+            <div class="promo-tag">🔥 ໂປຣໂມຊັ່ນພິເສດ</div>
+            <h2>ສ່ວນລົດ 30% ສຳລັບການຈອງຄັ້ງທຳອິດ!</h2>
+            <p>ໃຊ້ລະຫັດ <strong>WELCOME30</strong> ເມື່ອຈອງໂຮງແຮມ ຫຼື ສະໜາມກິລາ ກ່ອນ 31 ສິງຫາ</p>
+          </div>
+          <button class="promo-btn">ຈອງດ່ວນ →</button>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">ຈຸດໝາຍມາແຮງ</h2>
+          <a href="#" class="see-all">ເບິ່ງທັງໝົດ →</a>
+        </div>
+
+        <div class="grid">
+
+          <!-- Card 1: ສະໜາມກິລາ -->
+          <div class="con-card">
+            <div class="card" onclick="goToDetail(1)">
+              <img src="https://live.staticflickr.com/1554/26683968316_24d7d4c9e4_b.jpg" alt="ເດີ່ນເຕະບານ New Arena">
+              <div class="card-info">
+                <h3>ເດີ່ນເຕະບານ New Arena</h3>
+                <p>📍 ບ້ານໂພນທອງ, ສີສັດຕະນາກ, ນະຄອນຫຼວງວຽງຈັນ</p>
+                <div class="card-footer">
+                  <span class="pi">400.000 ກີບ/ຊົ່ວໂມງ</span>
+                  <button class="btn-blue" onclick="event.stopPropagation(); goToDetail(1)">ຈອງເລີຍ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: ຮ້ານອາຫານ -->
+          <div class="con-card">
+            <div class="card" onclick="goToDetail(2)">
+              <img src="https://cheewajit.com/app/uploads/2017/05/%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%82%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%B9-%E0%B8%94%E0%B8%B4-%E0%B9%80%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%A5%E0%B8%94%E0%B9%8C-01.jpg" alt="ຮ້ານອາຫານ ເຂົ້າມັນໄກ່ 3ສະຫາຍ">
+              <div class="card-info">
+                <h3>ຮ້ານອາຫານ ເຂົ້າມັນໄກ່ 3ສະຫາຍ</h3>
+                <p>📍 ບ້ານໂພນທອງ, ສີສັດຕະນາກ, ນະຄອນຫຼວງວຽງຈັນ</p>
+                <div class="card-footer">
+                  <span class="pi">70.000 ກີບ/ໂຕະ</span>
+                  <button class="btn-blue" onclick="event.stopPropagation(); goToDetail(2)">ຈອງເລີຍ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: ໂຮງແຮມ -->
+          <div class="con-card">
+            <div class="card" onclick="goToDetail(3)">
+              <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/46930155.jpg?k=b1ba5a63789436f56d2b883ffe54c6b69d1295f4d20f62ac5a984b220a919aa4&o=" alt="ໂຮງແຮມ Landmark Mekong">
+              <div class="card-info">
+                <h3>ໂຮງແຮມ Landmark Mekong</h3>
+                <p>📍 ຖະໜົນຟ້າງຸ່ມ, ຈັນທະບູລີ, ນະຄອນຫຼວງວຽງຈັນ</p>
+                <div class="card-footer">
+                  <span class="pi">1.500.000 ກີບ/ຄືນ</span>
+                  <button class="btn-blue" onclick="event.stopPropagation(); goToDetail(3)">ຈອງເລີຍ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-section about">
+          <h2 class="logo-footer">JTL <span>BOOKING</span></h2>
+          <p>ແພັດຟອມຈອງທີ່ພັກ ສະໜາມກິລາ ແລະ ຮ້ານອາຫານ ອັນດັບໜຶ່ງໃນລາວ ສະດວກ ວ່ອງໄວ ໝັ້ນໃຈໄດ້ 100%</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+            <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+        <div class="footer-section links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">ໜ້າຫຼັກ</a></li>
+            <li><a href="#">ສະໜາມກິລາ</a></li>
+            <li><a href="#">ຮ້ານອາຫານ</a></li>
+            <li><a href="#">ໂຮງແຮມ</a></li>
+          </ul>
+        </div>
+        <div class="footer-section contact">
+          <h3>Contact Us</h3>
+          <p><i class="fa-regular fa-envelope"></i> support@jtllao.com</p>
+          <p><i class="fa-solid fa-phone"></i> +856 20 XXXX XXXX</p>
+          <p><i class="fa-solid fa-location-dot"></i> Vientiane, Lao PDR</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2024 JTL LAO | Designed by You</p></div>
+    </footer>
+  </div>
+
+  <!-- ========== DETAIL PAGE ========== -->
+  <div id="page-detail" class="page">
+    <button class="detail-back-btn" onclick="goHome()">
+      <i class="fa-solid fa-arrow-left"></i> ກັບຄືນ
+    </button>
+
+    <div class="detail-wrapper">
+      <div class="detail-hero">
+        <img id="detail-img" src="" alt="">
+        <div class="detail-hero-overlay"></div>
+        <div class="detail-hero-text">
+          <div class="detail-category-badge" id="detail-badge"></div>
+          <h1 id="detail-title"></h1>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <!-- LEFT: Info -->
+        <div>
+          <div class="detail-info-card">
+            <h2><i class="fa-solid fa-circle-info"></i> ຂໍ້ມູນທົ່ວໄປ</h2>
+            <ul class="detail-meta-list">
+              <li><i class="fa-solid fa-location-dot"></i><span id="detail-location"></span></li>
+              <li><i class="fa-solid fa-clock"></i><span id="detail-hours"></span></li>
+              <li><i class="fa-solid fa-phone"></i><span id="detail-phone"></span></li>
+              <li><i class="fa-solid fa-tag"></i><span id="detail-price"></span></li>
+            </ul>
+            <div class="detail-rating-row">
+              <div class="stars" id="detail-stars"></div>
+              <span class="rating-score" id="detail-score"></span>
+              <span class="rating-count" id="detail-count"></span>
+            </div>
+            <p class="detail-description" id="detail-desc"></p>
+            <div class="detail-amenities" id="detail-amenities"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Booking -->
+        <div class="booking-card">
+          <div class="price-tag" id="booking-price"></div>
+          <div class="price-sub" id="booking-unit"></div>
+          <div class="form-group">
+            <label>📅 ເລືອກວັນທີ</label>
+            <input type="date" id="book-date">
+          </div>
+          <div class="form-group">
+            <label>⏰ ເລືອກເວລາ</label>
+            <input type="time" id="book-time">
+          </div>
+          <div class="form-group">
+            <label>👥 ຈຳນວນຄົນ</label>
+            <input type="number" id="book-guests" min="1" value="1">
+          </div>
+          <div class="form-group">
+            <label>📝 ໝາຍເຫດ (ຖ້າມີ)</label>
+            <input type="text" id="book-note" placeholder="ຂໍ້ຄວາມພິເສດ...">
+          </div>
+          <button class="confirm-btn" onclick="submitBooking()">✅ ຢືນຢັນການຈອງ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">🎉 ຈອງສຳເລັດແລ້ວ!</div>
+
+  <script src="home.js"></script>
+</body>
+</html>
